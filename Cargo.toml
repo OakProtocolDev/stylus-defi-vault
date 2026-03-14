@@ -1,0 +1,40 @@
+[package]
+name = "stylus-defi-vault"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Yehor S."]
+description = "Gas-optimized DeFi Vault built with Arbitrum Stylus (WASM)"
+keywords = ["arbitrum", "stylus", "defi", "vault", "ethereum"]
+repository = "https://github.com/yehor-s/stylus-defi-vault"
+
+[dependencies]
+stylus-sdk = "0.10.2"
+alloy-primitives = { version = "1.0", default-features = false }
+alloy-sol-types = { version = "1.0", default-features = false }
+hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+eyre = "0.6"
+
+[features]
+default = []
+export-abi = ["stylus-sdk/export-abi"]
+
+[[bin]]
+name = "stylus-defi-vault"
+path = "src/main.rs"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+codegen-units = 1
+strip = true
+lto = true
+panic = "abort"
+opt-level = "s"
+
+[profile.release.package."*"]
+opt-level = "s"
